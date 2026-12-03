@@ -1,0 +1,7 @@
+GeographicRegion,LicenceNumber,LicenceType,OperatorName,OperatorType,CorrespondenceAddress,OCAddress,TransportManager,NumberOfVehiclesAuthorised,NumberOfTrailersAuthorised,VehiclesSpecified,TrailersSpecified,DirectorOrPartner,LicenceStatus,ContinuationDate,CompanyRegNumber
+Wales,OG0000001,Standard National,TEST HAULAGE LTD,Limited Company,1 TEST ROAD CARDIFF,1 TEST ROAD CARDIFF,JANE TEST,5,2,4,1,JOHN TEST (Director),lsts_valid,2030-01-31,00000001
+Wales,OG0000001,Standard National,TEST HAULAGE LTD,Limited Company,1 TEST ROAD CARDIFF,1 TEST ROAD CARDIFF,JANE TEST,5,2,4,1,MARY TEST (Director),lsts_valid,2030-01-31,00000001
+Wales,OG0000001,Standard National,TEST HAULAGE LTD,Limited Company,1 TEST ROAD CARDIFF,1 TEST ROAD CARDIFF,JANE TEST,5,2,4,1,PAUL TEST (Director),lsts_valid,2030-01-31,00000001
+Wales,OG0000002,Restricted,SAMPLE FARM,Sole Trader,2 SAMPLE LANE SWANSEA,2 SAMPLE LANE SWANSEA,No Transport Manager,2,0,2,0,ANNA SAMPLE (Owner),lsts_valid,2029-06-30,
+Wales,OG0000003,Standard International,OLD TRUCKS LTD,Limited Company,3 OLD STREET NEWPORT,3 OLD STREET NEWPORT,BOB OLD,10,5,9,3,BOB OLD (Director),lsts_revoked,2025-01-31,00000003
+Wales,PG0000004,Standard National,TEST COACHES LTD,Limited Company,4 BUS ROAD BANGOR,4 BUS ROAD BANGOR,SAM BUS,6,0,6,0,SAM BUS (Director),lsts_valid,2030-03-31,00000004

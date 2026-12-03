@@ -1,0 +1,34 @@
+name: Ingest operator licences
+
+on:
+  workflow_dispatch:                 # "Run workflow" button
+  schedule:
+    - cron: "17 6 * * *"             # daily 06:17 UTC; files change weekly, unchanged files are skipped
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    # Demo database: a temporary PostgreSQL inside the job.
+    # In production, set the DATABASE_URL secret to the real (persistent) database.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: licences
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t pipeline .
+      - name: Run pipeline (fails the job if the pipeline exits with 1)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql+psycopg://postgres:postgres@localhost:5432/licences' }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+        run: |
+          docker run --rm --network host \
+            -e DATABASE_URL -e ALERT_WEBHOOK_URL \
+            pipeline
