@@ -4,7 +4,7 @@ Each CSV is a full snapshot of one region, so a new release REPLACES that region
 Delete + insert inside one transaction makes the load idempotent: running it twice gives
 the same result, and a failure half-way leaves the old data untouched.
 """
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pandas as pd
 from sqlalchemy import (
@@ -95,7 +95,7 @@ def load_release(engine: Engine, df: pd.DataFrame, file_name: str, url: str, sha
         conn.execute(insert(licence_records), rows)
         conn.execute(insert(file_releases).values(
             file_name=file_name, url=url, sha256=sha256, etag=etag, last_modified=last_modified,
-            row_count=len(rows), loaded_at=datetime.now(timezone.utc)))
+            row_count=len(rows), loaded_at=datetime.now(UTC)))
     return len(rows)
 
 
