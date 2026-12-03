@@ -15,9 +15,14 @@ data.gov.uk / DVSA  ──────▶  EXTRACT ─▶ TRANSFORM ─▶ LOAD 
 
 | | Value |
 |---|---|
-| Rows in database (`licence_records`) | **TO FILL after the run** |
-| Total Heavy Goods Vehicles **specified**, valid licences only | **TO FILL after the run** |
-| Run date | TO FILL |
+| Rows in database (`licence_records`) | **179,920** |
+| Total Heavy Goods Vehicles **specified**, valid licences only | **378,763** |
+| Run date | 3 December 2026 (GitHub Actions, "Ingest operator licences" #1) |
+
+Sanity check: 179,920 rows but only 69,038 distinct licences (one row per director/partner).
+Without de-duplication the sum would be 8,946,345, far more than the ~534,000 licensed HGVs in the UK,
+so de-duplicating by licence is required. 63,999 licences are goods (`O`), 5,039 are PSV (`P`).
+Statuses in the export: valid 178,857 rows, curtailed 1,050, suspended 13 (only `lsts_valid` counted).
 
 How the HGV total is calculated (`pipeline/report.py`):
 
